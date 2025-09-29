@@ -1,0 +1,124 @@
+[gd_scene load_steps=3 format=3 uid="uid://bp8pooq3pfo2x"]
+
+[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="1_37p78"]
+[ext_resource type="Script" uid="uid://bnopq5o3dwf51" path="res://hud.gd" id="1_64ctp"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_64ctp")
+
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="Control" type="Control" parent="MarginContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="LeftContainer" type="HBoxContainer" parent="MarginContainer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 25
+
+[node name="LeftContainer" type="HBoxContainer" parent="MarginContainer/Control/LeftContainer"]
+layout_mode = 2
+
+[node name="Iridiium" type="TextureRect" parent="MarginContainer/Control/LeftContainer/LeftContainer"]
+layout_mode = 2
+texture = ExtResource("1_37p78")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Iridium Count" type="Label" parent="MarginContainer/Control/LeftContainer/LeftContainer"]
+layout_mode = 2
+text = "1000"
+
+[node name="MiddleContainer" type="HBoxContainer" parent="MarginContainer/Control/LeftContainer"]
+layout_mode = 2
+
+[node name="Iridiium" type="TextureRect" parent="MarginContainer/Control/LeftContainer/MiddleContainer"]
+layout_mode = 2
+texture = ExtResource("1_37p78")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Iridium Count" type="Label" parent="MarginContainer/Control/LeftContainer/MiddleContainer"]
+layout_mode = 2
+text = "1000"
+
+[node name="RightContainer" type="HBoxContainer" parent="MarginContainer/Control/LeftContainer"]
+layout_mode = 2
+
+[node name="Iridiium" type="TextureRect" parent="MarginContainer/Control/LeftContainer/RightContainer"]
+layout_mode = 2
+texture = ExtResource("1_37p78")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Iridium Count" type="Label" parent="MarginContainer/Control/LeftContainer/RightContainer"]
+layout_mode = 2
+text = "1000"
+
+[node name="MiddleContainer" type="HBoxContainer" parent="MarginContainer/Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -146.5
+offset_right = 146.5
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/Control/MiddleContainer"]
+layout_mode = 2
+
+[node name="Game Time" type="Label" parent="MarginContainer/Control/MiddleContainer/CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00:00"
+
+[node name="RightContainer" type="HBoxContainer" parent="MarginContainer/Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -293.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/separation = 25
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Control/RightContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="MarginContainer/Control/RightContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="MenuButton" type="Button" parent="MarginContainer/Control/RightContainer/HBoxContainer/Control"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -96.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "Main Menu"
